@@ -1,16 +1,19 @@
-DROP TABLE IF EXISTS p_characters;
+SET
+  search_path TO w09;
 
 START TRANSACTION;
 
+DROP TABLE IF EXISTS w09.characters;
+
 -- キャラクタテーブルの作成
-CREATE TABLE p_characters (
+CREATE TABLE characters (
   character_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY, -- 自動採番
   name VARCHAR(16) NOT NULL
 );
 
 -- レコードの追加
 INSERT INTO
-  p_characters (name) -- character_id を省略
+  characters (name) -- character_id を省略
 VALUES
   ('Alice'),
   ('Bob');
@@ -19,14 +22,14 @@ VALUES
 SELECT
   *
 FROM
-  p_characters;
+  characters;
 
 -- レコードの全件削除
-DELETE FROM p_characters;
+DELETE FROM characters;
 
 -- レコードの再挿入
 INSERT INTO
-  p_characters (name)
+  characters (name)
 VALUES
   ('Alice'),
   ('Bob'),
@@ -36,6 +39,6 @@ VALUES
 SELECT
   *
 FROM
-  p_characters;
+  characters;
 
 ROLLBACK;

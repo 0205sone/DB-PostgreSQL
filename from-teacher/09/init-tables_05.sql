@@ -1,8 +1,13 @@
-DROP TABLE IF EXISTS p_users;
+SET
+  search_path TO w09;
 
 START TRANSACTION;
 
-CREATE TABLE p_users (
+DROP TABLE IF EXISTS w09.characters;
+
+DROP TABLE IF EXISTS w09.users;
+
+CREATE TABLE users (
   user_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   name VARCHAR(16) NOT NULL CHECK (name <> '') CHECK (name ~ '^[A-Za-z]*$'),
   zip_code CHAR(8) NOT NULL CHECK (zip_code ~ '^[0-9]{3}-[0-9]{4}$'),
@@ -16,7 +21,7 @@ CREATE TABLE p_users (
 );
 
 INSERT INTO
-  p_users (name, zip_code, birthday, locale, created_at)
+  users (name, zip_code, birthday, locale, created_at)
 VALUES
   (
     'Alice',
@@ -26,6 +31,9 @@ VALUES
     DATE_TRUNC('second', CURRENT_TIMESTAMP)
   );
 
-SELECT * FROM p_users;
+SELECT
+  *
+FROM
+  users;
 
 ROLLBACK;
